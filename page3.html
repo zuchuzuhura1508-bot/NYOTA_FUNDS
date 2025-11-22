@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Select Award Fee | NYOTA FUNDS</title>
+<style>
+  body { font-family:Arial, sans-serif; background:#f0f4f7; padding:20px; margin:0; display:flex; flex-direction:column; align-items:center; }
+  .step { text-align:center; font-weight:bold; margin-bottom:10px; }
+  h2 { text-align:center; color:#2c3e50; }
+  .options { display:flex; flex-direction:column; width:100%; max-width:400px; }
+  label { padding:12px; margin:10px 0; border:1px solid #ccc; border-radius:10px; cursor:pointer; background:white; display:block; }
+  input[type="radio"] { margin-right:10px; }
+  .buttons { display:flex; justify-content:space-between; margin-top:10px; }
+  button { padding:12px 20px; font-size:16px; border:none; border-radius:8px; cursor:pointer; }
+  .back { background:#95a5a6; color:white; }
+  .back:hover { background:#7f8c8d; }
+  .next { background:#3498db; color:white; }
+  .next:hover { background:#2980b9; }
+</style>
+</head>
+<body>
+  <div class="step">Step 2 of 5</div>
+  <h2>Select Your Award Registration Fee (You have to pay to receive your Award)</h2>
+  <form id="feeForm">
+    <div class="options">
+      <label><input type="radio" name="fee" value="299-18000" required> Ksh 299 - Receive Ksh 18,000</label>
+      <label><input type="radio" name="fee" value="399-24000"> Ksh 399 - Receive Ksh 24,000</label>
+      <label><input type="radio" name="fee" value="499-30000"> Ksh 499 - Receive Ksh 30,000</label>
+      <label><input type="radio" name="fee" value="599-38000"> Ksh 599 - Receive Ksh 38,000</label>
+      <label><input type="radio" name="fee" value="699-42000"> Ksh 699 - Receive Ksh 42,000</label>
+      <label><input type="radio" name="fee" value="999-50000"> Ksh 999 - Receive Ksh 50,000</label>
+    </div>
+    <div class="buttons">
+      <button type="button" class="back" onclick="location.href='page2.html'">Back</button>
+      <button type="submit" class="next">Next</button>
+    </div>
+  </form>
+
+<script>
+  const feeForm = document.getElementById('feeForm');
+  feeForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const selected = document.querySelector('input[name="fee"]:checked').value.split('-');
+    localStorage.setItem('registrationFee', selected[0]);
+    localStorage.setItem('awardAmount', selected[1]);
+    window.location.href = 'page4.html';
+  });
+</script>
+</body>
+</html>
